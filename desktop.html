@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微信</title>
+<link rel="icon" href="./logo.png?v=1">
+<style>
+  /* itakeo-wx 镜像新增文件：桌面浏览器用的"手机壳"。
+     原站按手机触摸事件编写，桌面上整屏拉伸且鼠标点不进去；desktop.js 把宽屏访问引到这里，
+     由 390×844 的 iframe 载入原样的 index.html（页面内 innerWidth / innerHeight 与 iPhone 一致），再把鼠标操作转成触摸。 */
+  html, body { height: 100%; margin: 0; }
+  body { background: #101014; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 414px; height: 868px; flex: none; }
+  #phone { position: absolute; inset: 0; box-sizing: border-box; padding: 12px; border-radius: 54px; background: #0b0b0d;
+           box-shadow: 0 0 0 1.5px #2c2c30, 0 30px 80px rgba(0, 0, 0, .7); }
+  #phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 42px; background: #ededed; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="phone"><iframe id="app" title="微信"></iframe></div></div>
+<script>
+  (function () {
+    var stage = document.getElementById('stage'), phone = document.getElementById('phone'), frame = document.getElementById('app');
+    frame.src = './index.html' + location.hash;
+    function fit() {   // 窗口不够高时整体等比缩小，保证整部"手机"都在屏幕内
+      var s = Math.min(1, (window.innerWidth - 24) / stage.offsetWidth, (window.innerHeight - 24) / stage.offsetHeight);
+      stage.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+    phone.addEventListener('mousedown', function () { setTimeout(function () { frame.contentWindow.focus(); }, 0); }); // 点到边框也能继续用键盘
+  })();
+</script>
+</body>
+</html>

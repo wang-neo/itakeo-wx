@@ -1,0 +1,23 @@
+
+<!doctype html><html lang="en"><head><title>微信</title><link rel="apple-touch-icon" sizes="114x114" href="./logo.png?v=1"><link rel="icon" href="./logo.png?v=1"><meta charset="utf-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="theme-color" content="#ededed" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+    <script>
+      let _ver = navigator.userAgent.toLowerCase();
+      function addMeta(type){
+         document.head.insertAdjacentHTML('beforeend',  `<meta name="viewport" content="width=device-width, minimal-ui, user-scalable=no, viewport-fit=${type ? 'cover' : 'contain'}"><meta name="apple-mobile-web-app-status-bar-style" content="${type ? 'black-translucent' : 'default'}" />` );
+      };     
+      if( /iphone|ipad|ipod|ios/.test(_ver)){
+        let _ver_type = _ver.match(/version\/(\d{2})/)[1];
+        if(_ver_type<=18){
+          document.documentElement.dataset.low = 'true';
+        };
+        if(_ver_type>18  && _ver_type<=26){
+          addMeta(1);
+          document.documentElement.dataset.ver = 'true';
+        }else addMeta();
+      }else{
+          addMeta();
+          document.documentElement.dataset.low = 'true';
+      }
+    </script>
+    <link rel="manifest" href="./manifest.json"><style type="text/css">html,body{overscroll-behavior: none;}.chatSlider .userList{will-change:transform}.wxLoad{position:fixed;left:0;font-size:17px;width:100%;height:100%;top:0;z-index:100;background:#ededed;}.wxLoad p{width:100%;position:absolute;left:0;top:50%;text-align:center;font-weight:bold;}.wxLoad p:after{-webkit-animation:loads 1s linear infinite;border:3px solid #1dc9d2;border-radius:50%;border-top-color:#000;content:"";display:block;height:24px;left:50%;margin-left:-15px;position:absolute;top:-45px;width:24px;z-index:10;}@keyframes loads{0%{-webkit-transform:rotate(0deg)}100%{-webkit-transform:rotate(360deg)}}.wxLoad:after{content: '长时间加载不成功，请关闭重新打开'; display: block; text-align: center;width: 100%; position: fixed;left: 0;bottom: 50px; font-size:15px; color: #888;animation: fadeIn .5s linear 5s forwards; opacity: 0; }  @keyframes fadeIn { 0% {opacity: 0;} 100% {opacity: 1;}}</style><script src="./seed.js"></script><script src="./desktop.js"></script><script defer="defer" src="./static/main.b5ce07d1.js"></script><link href="./static/main.43c4b117.css" rel="stylesheet"></head><body><div class="wxLoad"><p>努力加载</p></div><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body><script>let DEFAULT_HEIGHT=window.innerHeight;if(window.visualViewport){window.visualViewport?.addEventListener("resize",()=>{if(DEFAULT_HEIGHT-window.visualViewport.height<100){ }})};(navigator.userAgent.indexOf('Android') > -1 && window.devicePixelRatio >= 2) && document.body.classList.add('devicePixelRatio');(/iphone|ipad|ipod|ios/.test(navigator.userAgent.toLowerCase()) && window.screen.width >= 410) && document.body.classList.add('devicePixelRatio');let _rate=window.screen.height/window.screen.width,_limit=window.screen.height==window.screen.availHeight?1.8:1.65;_rate>_limit&&document.body.classList.add("isFullScreen"),document.body.classList.add( /iphone|ipad|ipod|ios/.test(navigator.userAgent.toLowerCase()) ? 'isIphone' : 'isAndroid'),"serviceWorker"in window.navigator&&navigator.serviceWorker.register("./sw.js").then((e)=>{e.update()}).catch((e)=>{console.log("fail")})</script></html>
